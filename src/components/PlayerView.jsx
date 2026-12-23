@@ -195,7 +195,6 @@ export default function PlayerView({
                 maxLength={4}
                 value={roomCode}
                 onChange={(e) => setRoomCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                placeholder="ABCD"
                 className="code-input"
                 required
               />
@@ -208,7 +207,6 @@ export default function PlayerView({
                 maxLength={18}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder=""
                 required
               />
             </label>

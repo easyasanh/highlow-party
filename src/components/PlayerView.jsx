@@ -212,7 +212,7 @@ export default function PlayerView({
             </label>
 
             <div className="color-picker">
-              {PLAYER_COLORS.slice(0, 8).map((c) => (
+              {PLAYER_COLORS.slice(0, 7).map((c) => (
                 <button
                   type="button"
                   key={c}

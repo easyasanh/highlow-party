@@ -2,7 +2,7 @@ const DICT = {
   en: {
     badge: 'Live Betting Party Game',
     subtitle:
-      'Put the showdown on the TV, bet chips on your phones! Is the challenger HIGHER or LOWER? Build streaks for 1.5x payouts!',
+      'Put the showdown on the big screen and bet chips on your phones. Higher or lower? Build streaks for 1.5x payouts.',
     hostTitle: 'Host on Main Screen',
     hostDesc:
       'Open on your laptop or TV. Displays matchups, live lock-ins, animated reveals, and the chip leaderboard.',
@@ -88,8 +88,8 @@ const DICT = {
   fr: {
     badge: 'Jeu de Paris en Direct',
     subtitle:
-      'Affichez le duel sur la télé, pariez vos jetons sur vos téléphones ! PLUS ou MOINS ? Enchaînez les séries pour un bonus 1,5x !',
-    hostTitle: 'Animer sur la Télé',
+      'Affichez le duel sur le grand écran et pariez vos jetons sur vos téléphones. Plus ou moins ? Enchaînez les séries pour un bonus 1,5x.',
+    hostTitle: 'Animer sur le Grand Écran',
     hostDesc:
       'Ouvrez sur votre ordinateur ou télé. Affiche les duels, les paris en direct, les révélations animées et le classement.',
     joinTitle: 'Rejoindre sur Téléphone',

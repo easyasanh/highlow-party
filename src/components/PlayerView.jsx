@@ -204,7 +204,7 @@ export default function PlayerView({
                 maxLength={18}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Alex"
+                placeholder=""
                 required
               />
             </label>

@@ -3,7 +3,7 @@ const DICT = {
     badge: 'Live Betting Party Game',
     subtitle:
       'Put the showdown on the TV, bet chips on your phones! Is the challenger HIGHER or LOWER? Build streaks for 1.5x payouts!',
-    hostTitle: 'Host on Projector',
+    hostTitle: 'Host on Main Screen',
     hostDesc:
       'Open on your laptop or TV. Displays dramatic matchups, live lock-ins, animated reveals, and the chip leaderboard.',
     joinTitle: 'Join on Phone',

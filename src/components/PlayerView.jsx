@@ -84,6 +84,10 @@ export default function PlayerView({
         setJoined(false);
       },
       onReturnLobby: (msg) => {
+        if (window.location.search.includes('embed=1') || window.parent !== window) {
+          window.parent.postMessage({ type: 'HARIZ_RETURN_LOBBY' }, '*');
+          return;
+        }
         const base = msg?.lobbyUrl || LOBBY_URL;
         const rc = msg?.roomCode || roomCode;
         window.location.href = `${base}/?room=${encodeURIComponent(rc)}&pid=${encodeURIComponent(
@@ -238,15 +242,25 @@ export default function PlayerView({
           <div className="status-emoji">🔍</div>
           <h2>{t(lang, 'roomNotFound')}</h2>
           <p className="muted-code">{roomCode}</p>
-          <button
-            className="btn btn-gold btn-lg"
-            onClick={() => {
-              setJoined(false);
-              setStatus('idle');
-            }}
-          >
-            {t(lang, 'tryAgain')}
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button
+              className="btn btn-gold btn-lg"
+              onClick={() => netRef.current?.reconnect()}
+            >
+              {t(lang, 'tryAgain')}
+            </button>
+            {!fromLobby && (
+              <button
+                className="btn btn-ghost btn-lg"
+                onClick={() => {
+                  setJoined(false);
+                  setStatus('idle');
+                }}
+              >
+                {lang === 'fr' ? 'Changer de salle' : 'Change Room'}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     );

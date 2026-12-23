@@ -1144,7 +1144,7 @@ button:disabled {
 
 /* ==================== PHONE PLAYER VIEW ==================== */
 .phone-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   max-width: 480px;
   margin: 0 auto;
   padding: 14px 16px 24px;
@@ -1832,7 +1832,13 @@ html, body, #root {
 .is-embedded .host-topbar-left > button,
 .is-embedded .host-topbar-actions > button[title*="Lobby"],
 .is-embedded .host-topbar-actions > button:last-child,
-.is-embedded .host-header-right .lang-toggle {
+.is-embedded .host-header-right .lang-toggle,
+.is-embedded .phone-hud .hud-avatar,
+.is-embedded .phone-hud .hud-name {
   display: none !important;
+}
+
+.is-embedded .phone-shell {
+  min-height: 100%;
 }
 

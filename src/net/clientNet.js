@@ -148,6 +148,10 @@ export class ClientNetwork {
           if (this.onReturnLobby) {
             this.onReturnLobby(msg);
           } else {
+            if (window.location.search.includes('embed=1') || window.parent !== window) {
+              window.parent.postMessage({ type: 'HARIZ_RETURN_LOBBY' }, '*');
+              return;
+            }
             const base = msg.lobbyUrl || LOBBY_URL;
             const rc = msg.roomCode || this.roomCode;
             const url = `${base}/?room=${encodeURIComponent(rc)}&pid=${encodeURIComponent(this.playerId)}&name=${encodeURIComponent(this.name)}&color=${encodeURIComponent(this.color || '')}&lang=${encodeURIComponent(this.lang || 'en')}`;

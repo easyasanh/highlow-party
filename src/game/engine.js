@@ -32,6 +32,35 @@ export const PHASES = {
   GAME_OVER: 'GAME_OVER',
 };
 
+export function getTableMaxBet(roundIndex, totalRounds) {
+  const total = Math.max(1, Number(totalRounds) || 10);
+  const idx = Math.max(1, Number(roundIndex) || 1);
+  const progress = idx / total;
+  if (progress > 0.8) return 1000;
+  if (progress > 0.5) return 750;
+  return 500;
+}
+
+function pickCloserChallenger(anchor, candidates) {
+  if (!candidates || candidates.length === 0) return null;
+  const aVal = Math.abs(Number(anchor.value) || 0);
+  if (aVal > 0) {
+    // Prefer tight, interesting matchups (within 0.25x–4x) to avoid trivial blowouts
+    const tight = candidates.filter((it) => {
+      const ratio = Math.max(Math.abs(it.value), aVal) / Math.max(0.0001, Math.min(Math.abs(it.value), aVal));
+      return ratio <= 4;
+    });
+    if (tight.length > 0) return shuffle(tight)[0];
+
+    const medium = candidates.filter((it) => {
+      const ratio = Math.max(Math.abs(it.value), aVal) / Math.max(0.0001, Math.min(Math.abs(it.value), aVal));
+      return ratio <= 8;
+    });
+    if (medium.length > 0) return shuffle(medium)[0];
+  }
+  return shuffle(candidates)[0];
+}
+
 function shuffle(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -157,7 +186,7 @@ function pickMatchup(category, usedIds, previousChallenger = null, chainCount = 
     const candidates = fresh.length ? fresh : unusedInSession;
 
     if (candidates.length > 0) {
-      const challenger = shuffle(candidates)[0];
+      const challenger = pickCloserChallenger(previousChallenger, candidates);
       rememberUsedIds([challenger.id]);
       return {
         anchor: previousChallenger,
@@ -182,7 +211,8 @@ function pickMatchup(category, usedIds, previousChallenger = null, chainCount = 
 
     const shuffled = shuffle(source);
     const anchor = shuffled[0];
-    const challenger = shuffled.find((it) => it.id !== anchor.id && it.value !== anchor.value);
+    const challengerPool = shuffled.filter((it) => it.id !== anchor.id && it.value !== anchor.value);
+    const challenger = pickCloserChallenger(anchor, challengerPool);
     if (anchor && challenger) {
       rememberUsedIds([anchor.id, challenger.id]);
       return { anchor, challenger, chained: false };
@@ -266,7 +296,8 @@ export function placeBet(state, playerId, { choice, wager }) {
   if (!player) return state;
   if (choice !== 'higher' && choice !== 'lower') return state;
 
-  const maxChips = Math.max(0, player.chips);
+  const tableMaxBet = getTableMaxBet(state.roundIndex, state.settings.rounds);
+  const maxChips = Math.min(Math.max(0, player.chips), tableMaxBet);
   const clampedWager = Math.min(maxChips, Math.max(1, Math.round(Number(wager) || 0)));
   if (clampedWager <= 0) return state;
 
@@ -437,6 +468,7 @@ export function buildPlayerView(state, playerId, lang = 'en') {
       myResult: isRevealed && results ? results[playerId] || null : null,
       correctChoice: isRevealed ? correctChoice : null,
       endsAt,
+      tableMaxBet: getTableMaxBet(state.roundIndex, state.settings.rounds),
       lockedCount: Object.keys(bets).length,
       totalPlayers: Object.keys(state.players).length,
     };

@@ -433,32 +433,43 @@ export default function PlayerView({
                 </div>
 
                 <div className="chip-buttons">
-                  {[100, 250, 500].map((amt) => {
-                    const disabled = amt > myChips;
-                    const active = wager === amt && !disabled;
+                  {(() => {
+                    const tableMax = round.tableMaxBet || 500;
+                    const maxAllowed = Math.min(myChips, tableMax);
+                    const isAllIn = myChips <= tableMax;
                     return (
-                      <button
-                        key={amt}
-                        disabled={disabled}
-                        className={`chip-btn ${active ? 'active' : ''}`}
-                        onClick={() => {
-                          sfx.playChipClink();
-                          setWager(amt);
-                        }}
-                      >
-                        🪙 {amt}
-                      </button>
+                      <>
+                        {[100, 250, 500].map((amt) => {
+                          const disabled = amt > maxAllowed;
+                          const active = wager === amt && !disabled;
+                          return (
+                            <button
+                              key={amt}
+                              disabled={disabled}
+                              className={`chip-btn ${active ? 'active' : ''}`}
+                              onClick={() => {
+                                sfx.playChipClink();
+                                setWager(amt);
+                              }}
+                            >
+                              🪙 {amt}
+                            </button>
+                          );
+                        })}
+                        <button
+                          className={`chip-btn all-in ${wager === maxAllowed ? 'active' : ''}`}
+                          onClick={() => {
+                            sfx.playChipClink();
+                            setWager(maxAllowed);
+                          }}
+                        >
+                          {isAllIn
+                            ? `🔥 ${t(lang, 'allIn')}`
+                            : `MAX 🪙 ${formatChips(maxAllowed)}`}
+                        </button>
+                      </>
                     );
-                  })}
-                  <button
-                    className={`chip-btn all-in ${wager === myChips ? 'active' : ''}`}
-                    onClick={() => {
-                      sfx.playChipClink();
-                      setWager(myChips);
-                    }}
-                  >
-                    🔥 {t(lang, 'allIn')}
-                  </button>
+                  })()}
                 </div>
               </div>
 

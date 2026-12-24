@@ -48,7 +48,7 @@ export function createInitialGameState(roomCode, settings = {}) {
     settings: {
       rounds: Number(settings.rounds) || 10,
       category: settings.category || 'all',
-      betSeconds: Number(settings.betSeconds) || 20,
+      betSeconds: settings.betSeconds !== undefined ? Number(settings.betSeconds) : 25,
     },
     players: {},
     roundIndex: 0,
@@ -240,7 +240,7 @@ export function startNextRound(state) {
 
   const nextUsed = [...new Set([...state.usedIds, anchor.id, challenger.id])];
   const now = Date.now();
-  const endsAt = now + state.settings.betSeconds * 1000;
+  const endsAt = state.settings.betSeconds > 0 ? now + state.settings.betSeconds * 1000 : null;
 
   return {
     ...state,

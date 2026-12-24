@@ -336,9 +336,11 @@ export default function PlayerView({
               {t(lang, 'roundOf')} {viewState.roundIndex}/{viewState.totalRounds}
             </span>
             <span className="unit-mini">{round.unitLabel}</span>
-            <span className={`phone-timer ${secondsLeft <= 5 ? 'urgent' : ''}`}>
-              <Clock size={14} /> {secondsLeft}s
-            </span>
+            {round.endsAt && (
+              <span className={`phone-timer ${secondsLeft <= 5 ? 'urgent' : ''}`}>
+                <Clock size={14} /> {secondsLeft}s
+              </span>
+            )}
           </div>
 
           {/* Matchup Recap */}

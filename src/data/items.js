@@ -42,7 +42,7 @@ export const UNIT_META = {
     category: 'world',
     labelEn: 'Height / Elevation',
     labelFr: 'Hauteur / Altitude',
-    unitEn: 'meters',
+    unitEn: 'metres',
     unitFr: 'mètres',
     decimals: 0,
     prefix: '',

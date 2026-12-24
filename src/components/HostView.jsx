@@ -98,7 +98,7 @@ export default function HostView({ initialRoomCode, fromLobby, lang, onLangChang
       if (settings.category && CATEGORIES.includes(settings.category)) {
         patch.category = settings.category;
       }
-      if (settings.betSeconds) patch.betSeconds = Number(settings.betSeconds) || 20;
+      if (settings.betSeconds !== undefined) patch.betSeconds = Number(settings.betSeconds);
       if (Object.keys(patch).length > 0) {
         commitState((prev) => updateSettings(prev, patch));
       }
@@ -380,13 +380,13 @@ export default function HostView({ initialRoomCode, fromLobby, lang, onLangChang
               <div className="setting-row">
                 <label>{t(lang, 'betTimer')}</label>
                 <div className="pill-group">
-                  {[15, 20, 30].map((sec) => (
+                  {[15, 25, 40, 0].map((sec) => (
                     <button
                       key={sec}
                       className={`pill-btn ${gameState.settings.betSeconds === sec ? 'active' : ''}`}
                       onClick={() => commitState((prev) => updateSettings(prev, { betSeconds: sec }))}
                     >
-                      {sec}s
+                      {sec > 0 ? `${sec}s` : (lang === 'fr' ? 'Aucun' : 'Off')}
                     </button>
                   ))}
                 </div>
@@ -465,10 +465,12 @@ export default function HostView({ initialRoomCode, fromLobby, lang, onLangChang
 
             {gameState.phase === PHASES.BETTING ? (
               <div className="timer-cluster">
-                <div className={`countdown-pill ${secondsLeft <= 5 ? 'urgent' : ''}`}>
-                  <Clock size={18} />
-                  <span>{secondsLeft}s</span>
-                </div>
+                {gameState.round.endsAt && (
+                  <div className={`countdown-pill ${secondsLeft <= 5 ? 'urgent' : ''}`}>
+                    <Clock size={18} />
+                    <span>{secondsLeft}s</span>
+                  </div>
+                )}
                 <div className="locked-pill">
                   <Lock size={15} /> {Object.keys(gameState.round.bets).length} / {playersList.length}{' '}
                   {t(lang, 'lockedCount')}

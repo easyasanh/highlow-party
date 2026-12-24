@@ -1828,6 +1828,9 @@ html, body, #root {
 
 
 .is-embedded .lang-switch,
+.is-embedded .host-brand .brand-chip,
+.is-embedded .host-brand .brand-name,
+.is-embedded .host-controls > .btn,
 .is-embedded .host-header-left > button,
 .is-embedded .host-topbar-left > button,
 .is-embedded .host-topbar-actions > button[title*="Lobby"],
@@ -1836,6 +1839,14 @@ html, body, #root {
 .is-embedded .phone-hud .hud-avatar,
 .is-embedded .phone-hud .hud-name {
   display: none !important;
+}
+
+.is-embedded .host-topbar {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 0 !important;
+  margin-bottom: 10px !important;
+  min-height: 0 !important;
 }
 
 .is-embedded .phone-shell {

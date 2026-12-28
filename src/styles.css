@@ -1758,84 +1758,695 @@ button:disabled {
   animation: pulse 1.4s infinite;
 }
 
-/* === PINE & OCHRE — SAUL BASS CUT-PAPER (STAGE 1: WHISPER ACCENT ±0.7°) === */
+/* === BOARDROOM CLASSIC PINE & OCHRE CUT-PAPER THEME + 722PX VIEWPORT FIT === */
 :root {
   --bg: #14453a !important;
-  --bg-elevated: #111312 !important;
-  --bg-card: #1a2621 !important;
+  --bg-elevated: #0d3129 !important;
+  --bg-card: #0d3129 !important;
+  --border: #111312 !important;
   --text: #f4ebd9 !important;
   --text-muted: #c2d1c8 !important;
-  --surface: #111312 !important;
-  --pink: #e59f3c !important;
+  --muted: #c2d1c8 !important;
+  --surface: #0d3129 !important;
   --gold: #e59f3c !important;
-  --mint: #2c6e5d !important;
+  --gold-light: #e59f3c !important;
+  --up: #2ec4b6 !important;
+  --down: #d64545 !important;
+  --purple: #e59f3c !important;
+  --pink: #e59f3c !important;
+  --mint: #2ec4b6 !important;
   --primary: #e59f3c !important;
 }
-html, body, #root {
+
+html,
+body,
+#root {
   background-color: #14453a !important;
-  background-image: radial-gradient(rgba(0,0,0,0.085) 1px, transparent 0) !important;
-  background-size: 7px 7px !important;
+  background-image: radial-gradient(rgba(17, 19, 18, 0.14) 1px, transparent 0) !important;
+  background-size: 8px 8px !important;
   color: #f4ebd9 !important;
 }
-/* Variable in-game cards get subtle ±0.7° Whisper Accent */
-.song-card:nth-child(odd),
-.easel-card:nth-child(odd),
-.duel-card:first-child {
-  transform: rotate(-0.7deg);
+
+html.is-embedded,
+.is-embedded body,
+.is-embedded #root {
+  height: 100%;
+  max-height: 100%;
 }
-.song-card:nth-child(even),
-.easel-card:nth-child(even),
-.duel-card:last-child {
-  transform: rotate(0.7deg);
+
+/* Tactile Boardroom Classic Surfaces & Hard Ink Shadows */
+.lobby-card,
+.lockin-strip,
+.reveal-board,
+.award-card,
+.rest-row,
+.mode-card,
+.phone-hud,
+.phone-join-card,
+.phone-status-card,
+.phone-lobby-card,
+.phone-reveal-card,
+.phone-gameover-card,
+.wager-section,
+.locked-receipt {
+  background: #0d3129 !important;
+  color: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #111312 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
-.stage-card, .panel, .timeline-row, .phone-card {
-  border-radius: 6px !important;
-  box-shadow: 5px 5px 0 rgba(0,0,0,0.28) !important;
+
+.phone-reveal-card.win {
+  border-color: #2ec4b6 !important;
 }
-.stage-card {
-  background: #111312 !important;
-  border: 2px solid rgba(244,235,217,0.22) !important;
+
+.phone-reveal-card.lose {
+  border-color: #d64545 !important;
 }
-.btn-primary {
+
+/* Buttons, Pills & Badges */
+.btn-gold {
   background: #e59f3c !important;
   color: #111312 !important;
+  border: 2px solid #111312 !important;
   border-radius: 4px !important;
-  box-shadow: 3px 3px 0 rgba(0,0,0,0.3) !important;
+  box-shadow: 3px 3px 0 #111312 !important;
+  font-weight: 900 !important;
 }
-.btn-primary:hover:not(:disabled) {
+
+.btn-gold:hover:not(:disabled) {
   background: #f0b152 !important;
+  box-shadow: 4px 4px 0 #111312 !important;
 }
 
+.btn-ghost,
+.icon-btn {
+  background: #14453a !important;
+  color: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  font-weight: 800 !important;
+}
 
-/* === DEDUPLICATE CHROME WHEN EMBEDDED INSIDE HARIZ.CO.UK UNIFIED SHELL === */
+.btn-xl {
+  padding: 12px 22px !important;
+  font-size: 1.02rem !important;
+  border-radius: 4px !important;
+}
+
+.btn-lg {
+  padding: 10px 18px !important;
+  font-size: 0.98rem !important;
+  border-radius: 4px !important;
+}
+
+.pill-btn {
+  background: #14453a !important;
+  color: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  font-weight: 800 !important;
+  padding: 6px 11px !important;
+}
+
+.pill-btn.active {
+  background: #e59f3c !important;
+  color: #111312 !important;
+  border-color: #111312 !important;
+}
+
+.brand-badge,
+.room-pill,
+.round-pill,
+.unit-badge,
+.gold-tag {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  font-weight: 900 !important;
+}
+
+.room-pill strong {
+  color: #14453a !important;
+}
+
+.countdown-pill,
+.locked-pill {
+  background: #0d3129 !important;
+  color: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  padding: 6px 14px !important;
+}
+
+.countdown-pill.urgent {
+  background: #d64545 !important;
+  color: #f4ebd9 !important;
+  border-color: #111312 !important;
+}
+
+.qr-frame {
+  background: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 #111312 !important;
+  padding: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+.qr-frame img {
+  width: 145px !important;
+  height: 145px !important;
+}
+
+.big-room-code {
+  font-size: 2.5rem !important;
+  color: #e59f3c !important;
+  text-shadow: 2px 2px 0 #111312 !important;
+}
+
+.settings-box.no-top-border {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+.player-seat {
+  background: #14453a !important;
+  border: 2px solid #111312 !important;
+  border-left: 5px solid #e59f3c !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+}
+
+.seat-avatar,
+.row-avatar,
+.hud-avatar,
+.podium-avatar,
+.seat-badge {
+  border-radius: 4px !important;
+  border: 2px solid #111312 !important;
+}
+
+/* Signature Cream Cut-Paper Duel Cards & Ochre VS Orb */
+.duel-card {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 #111312 !important;
+  padding: 16px 20px !important;
+}
+
+.duel-card:first-child {
+  transform: rotate(-0.6deg);
+}
+
+.duel-card:last-child {
+  transform: rotate(0.6deg);
+}
+
+.challenger-card.verdict-higher {
+  border-color: #111312 !important;
+  box-shadow: 0 0 0 4px #2ec4b6, 6px 6px 0 #111312 !important;
+}
+
+.challenger-card.verdict-lower {
+  border-color: #111312 !important;
+  box-shadow: 0 0 0 4px #d64545, 6px 6px 0 #111312 !important;
+}
+
+.challenger-card.verdict-tie {
+  border-color: #111312 !important;
+  box-shadow: 0 0 0 4px #e59f3c, 6px 6px 0 #111312 !important;
+}
+
+.card-role-tag {
+  background: #14453a !important;
+  color: #f4ebd9 !important;
+  border: 1.5px solid #111312 !important;
+  border-radius: 4px !important;
+  margin-bottom: 8px !important;
+  padding: 3px 11px !important;
+}
+
+.card-role-tag.challenger {
+  background: #e59f3c !important;
+  color: #111312 !important;
+}
+
+.card-emoji {
+  font-size: 2.9rem !important;
+  margin-bottom: 8px !important;
+  filter: none !important;
+}
+
+.card-title {
+  color: #111312 !important;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem) !important;
+  margin-bottom: 4px !important;
+}
+
+.card-sub {
+  color: #39443e !important;
+  font-size: 0.88rem !important;
+  margin-bottom: 12px !important;
+}
+
+.card-value-box {
+  border-radius: 4px !important;
+  padding: 12px 14px !important;
+}
+
+.card-value-box.known {
+  background: #0d3129 !important;
+  color: #e59f3c !important;
+  border: 2px solid #111312 !important;
+  font-size: clamp(1.65rem, 3vw, 2.4rem) !important;
+}
+
+.card-value-box.mystery {
+  background: #eae0cc !important;
+  border: 2px dashed #111312 !important;
+}
+
+.mystery-q {
+  color: #14453a !important;
+  font-size: clamp(1.65rem, 3vw, 2.3rem) !important;
+}
+
+.mystery-prompt {
+  color: #2f3b35 !important;
+  font-weight: 800 !important;
+}
+
+.card-value-box.revealed {
+  background: #111312 !important;
+  color: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  font-size: clamp(1.65rem, 3.1vw, 2.45rem) !important;
+}
+
+.vs-orb {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 4px !important;
+  transform: rotate(45deg);
+  background: #e59f3c !important;
+  color: #111312 !important;
+  border: 2.5px solid #111312 !important;
+  box-shadow: 3px 3px 0 #111312 !important;
+}
+
+.vs-orb span {
+  transform: rotate(-45deg);
+  display: inline-block;
+  font-weight: 900 !important;
+}
+
+.verdict-banner {
+  border-radius: 4px !important;
+  border: 2px solid #111312 !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  padding: 7px 14px !important;
+  font-size: 0.98rem !important;
+}
+
+.verdict-banner.higher {
+  background: #2ec4b6 !important;
+  color: #111312 !important;
+}
+
+.verdict-banner.lower {
+  background: #d64545 !important;
+  color: #f4ebd9 !important;
+}
+
+.verdict-banner.tie {
+  background: #e59f3c !important;
+  color: #111312 !important;
+}
+
+/* Lock-in Strip & Reveal Board */
+.lockin-strip {
+  padding: 10px 16px !important;
+}
+
+.lockin-label {
+  margin-bottom: 8px !important;
+}
+
+.lock-badge {
+  background: #14453a !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  padding: 5px 11px !important;
+  font-size: 0.86rem !important;
+}
+
+.lock-badge.is-locked {
+  background: #2ec4b6 !important;
+  color: #111312 !important;
+  border-color: #111312 !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+}
+
+.reveal-board {
+  padding: 10px 16px !important;
+}
+
+.board-title {
+  margin-bottom: 8px !important;
+  font-size: 0.9rem !important;
+}
+
+.board-rows {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  gap: 7px !important;
+  max-height: 178px;
+  overflow-y: auto;
+}
+
+.board-row {
+  background: #14453a !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  padding: 6px 11px !important;
+}
+
+.delta-val.push {
+  color: #e59f3c !important;
+}
+
+/* Phone Matchup, Higher/Lower Buttons & Wager Chips */
+.join-form input {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  font-weight: 800 !important;
+}
+
+.hud-chips {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 1.5px solid #111312 !important;
+  border-radius: 4px !important;
+}
+
+.unit-mini {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 1.5px solid #111312 !important;
+  border-radius: 4px !important;
+  font-weight: 800 !important;
+}
+
+.phone-matchup {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #111312 !important;
+  padding: 10px !important;
+}
+
+.pm-side {
+  background: #ffffff !important;
+  border: 1.5px solid #111312 !important;
+  border-radius: 4px !important;
+}
+
+.pm-side.anchor {
+  border-left: 5px solid #14453a !important;
+}
+
+.pm-side.challenger {
+  border-left: 5px solid #e59f3c !important;
+}
+
+.pm-name,
+.pm-vs {
+  color: #111312 !important;
+}
+
+.pm-val {
+  color: #14453a !important;
+}
+
+.pm-sub {
+  color: #39443e !important;
+}
+
+.pm-q {
+  color: #d64545 !important;
+}
+
+.choice-btn {
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 #111312 !important;
+  padding: 16px 12px !important;
+}
+
+.choice-btn.higher {
+  border-bottom: 5px solid #2ec4b6 !important;
+}
+
+.choice-btn.higher.selected {
+  background: #2ec4b6 !important;
+  color: #111312 !important;
+  border-color: #111312 !important;
+  box-shadow: 4px 4px 0 #111312 !important;
+}
+
+.choice-btn.lower {
+  border-bottom: 5px solid #d64545 !important;
+}
+
+.choice-btn.lower.selected {
+  background: #d64545 !important;
+  color: #f4ebd9 !important;
+  border-color: #111312 !important;
+  box-shadow: 4px 4px 0 #111312 !important;
+}
+
+.chip-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.chip-btn {
+  background: #14453a !important;
+  color: #f4ebd9 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  font-weight: 900 !important;
+  padding: 10px 6px !important;
+}
+
+.chip-btn.active {
+  background: #e59f3c !important;
+  color: #111312 !important;
+  border-color: #111312 !important;
+}
+
+.chip-btn.all-in.active {
+  background: #d64545 !important;
+  color: #f4ebd9 !important;
+  border-color: #111312 !important;
+}
+
+.reveal-answer-box,
+.receipt-details,
+.phone-stats-grid > div {
+  background: #14453a !important;
+  border: 1.5px solid #111312 !important;
+  border-radius: 4px !important;
+}
+
+/* 722px MacBook Pro Viewport Fit across Lobby, Duel, Reveal & Game Over */
+.host-shell {
+  padding: 10px 22px 12px !important;
+}
+
+.host-topbar {
+  padding-bottom: 8px !important;
+  margin-bottom: 10px !important;
+  border-bottom: none !important;
+}
+
+.host-lobby {
+  gap: 16px !important;
+}
+
+.lobby-card {
+  padding: 16px 20px !important;
+}
+
+.empty-players {
+  padding: 20px !important;
+}
+
+.host-stage {
+  gap: 10px !important;
+}
+
+.duel-arena {
+  gap: 14px !important;
+}
+
+.host-gameover {
+  padding: 6px 0 10px !important;
+  gap: 10px !important;
+}
+
+.gameover-badge {
+  background: #e59f3c !important;
+  color: #111312 !important;
+  border: 2px solid #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #111312 !important;
+  margin-bottom: 4px !important;
+  padding: 6px 16px !important;
+}
+
+.gameover-body-grid {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 880px) {
+  .gameover-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gameover-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.podium {
+  margin-bottom: 0 !important;
+  gap: 12px !important;
+}
+
+.podium-col {
+  width: 138px !important;
+}
+
+.crown-float {
+  font-size: 1.6rem !important;
+  margin-bottom: 2px !important;
+}
+
+.podium-avatar {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 1.3rem !important;
+  margin-bottom: 4px !important;
+}
+
+.podium-chips {
+  margin-bottom: 6px !important;
+  font-size: 0.9rem !important;
+}
+
+.podium-block {
+  border: 2px solid #111312 !important;
+  border-radius: 4px 4px 2px 2px !important;
+  box-shadow: 3px 3px 0 #111312 !important;
+  font-size: 1.4rem !important;
+}
+
+.podium-col.first .podium-block {
+  height: 82px !important;
+  background: #e59f3c !important;
+  color: #111312 !important;
+}
+
+.podium-col.second .podium-block {
+  height: 58px !important;
+  background: #f4ebd9 !important;
+  color: #111312 !important;
+}
+
+.podium-col.third .podium-block {
+  height: 44px !important;
+  background: #2ec4b6 !important;
+  color: #111312 !important;
+}
+
+.rest-standings {
+  margin-bottom: 0 !important;
+  max-height: 128px;
+  overflow-y: auto;
+}
+
+.rest-row {
+  padding: 6px 12px !important;
+}
+
+.awards-grid {
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.award-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px !important;
+  text-align: left;
+}
+
+.award-icon {
+  font-size: 1.45rem !important;
+}
+
+.award-label {
+  margin-top: 0 !important;
+  flex: 1;
+}
+
+.award-winner {
+  margin-top: 0 !important;
+}
+
+/* === DEDUPLICATE CHROME WHEN EMBEDDED INSIDE PARTY HUB === */
+.is-embedded .host-shell {
+  height: 100% !important;
+  min-height: 100% !important;
+  padding: 8px 18px 10px !important;
+}
+
 .is-embedded .lang-toggle,
 .is-embedded .room-pill,
-.is-embedded .room-badge,
-.is-embedded .room-code-pill,
-.is-embedded .logo-inline,
-.is-embedded .phone-header,
 .is-embedded .phone-topbar,
-.is-embedded .player-topbar,
-.is-embedded .host-topbar > .btn:last-child,
-.is-embedded .host-topbar__left > button,
-.is-embedded .host-header > button:first-child,
-.is-embedded .host-header-actions > button:last-child,
-.is-embedded .btn-back-lobby,
-.is-embedded .back-lobby-btn,
-.is-embedded .exit-btn {
-  display: none !important;
-}
-
-
-.is-embedded .lang-switch,
 .is-embedded .host-brand .brand-chip,
 .is-embedded .host-brand .brand-name,
 .is-embedded .host-controls > .btn,
-.is-embedded .host-header-left > button,
-.is-embedded .host-topbar-left > button,
-.is-embedded .host-topbar-actions > button[title*="Lobby"],
-.is-embedded .host-topbar-actions > button:last-child,
-.is-embedded .host-header-right .lang-toggle,
 .is-embedded .phone-hud .hud-avatar,
 .is-embedded .phone-hud .hud-name {
   display: none !important;
@@ -1845,8 +2456,12 @@ html, body, #root {
   background: transparent !important;
   border-bottom: none !important;
   padding: 0 !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 6px !important;
   min-height: 0 !important;
+}
+
+.is-embedded .host-topbar:not(:has(.round-pill)) {
+  display: none !important;
 }
 
 .is-embedded .phone-shell {

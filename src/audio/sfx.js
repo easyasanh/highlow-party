@@ -1,5 +1,5 @@
 // Synthesized Web Audio API Sound Effects for HighLow Party
-// Zero external audio files required — works offline and with instant latency.
+// Zero external audio files required; works offline and with instant latency.
 
 class SoundEngine {
   constructor() {

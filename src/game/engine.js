@@ -3,6 +3,7 @@ import {
   loadRecentIds,
   rememberUsedIds,
   getUnitLabel,
+  formatItemValue,
 } from '../data/items';
 
 export const STARTING_CHIPS = 1000;
@@ -73,6 +74,7 @@ function shuffle(arr) {
 export function createInitialGameState(roomCode, settings = {}) {
   return {
     roomCode: roomCode.toUpperCase(),
+    matchId: null,
     phase: PHASES.LOBBY,
     settings: {
       rounds: Number(settings.rounds) || 10,
@@ -241,6 +243,7 @@ export function startGame(state) {
 
   const baseState = {
     ...state,
+    matchId: `${state.roomCode}_hl_${Date.now()}`,
     players: resetPlayers,
     roundIndex: 0,
     usedIds: [],
@@ -327,7 +330,14 @@ export function allConnectedLockedIn(state) {
 export function resolveRound(state) {
   if (state.phase !== PHASES.BETTING || !state.round) return state;
   const { anchor, challenger, bets } = state.round;
-  const correctChoice = challenger.value > anchor.value ? 'higher' : 'lower';
+  const isFormattedTie =
+    challenger.value === anchor.value ||
+    formatItemValue(challenger, 'en') === formatItemValue(anchor, 'en');
+  const correctChoice = isFormattedTie
+    ? 'tie'
+    : challenger.value > anchor.value
+    ? 'higher'
+    : 'lower';
 
   const nextPlayers = { ...state.players };
   const results = {};
@@ -335,19 +345,40 @@ export function resolveRound(state) {
   for (const [pid, player] of Object.entries(state.players)) {
     const bet = bets[pid];
     if (!bet) {
-      // No bet placed — streak resets, chips unchanged
+      // No bet placed: streak resets (unless round was a push tie), chips unchanged
+      const keptStreak = correctChoice === 'tie' ? player.streak : 0;
       nextPlayers[pid] = {
         ...player,
-        streak: 0,
+        streak: keptStreak,
       };
       results[pid] = {
         choice: null,
         wager: 0,
         correct: false,
+        push: correctChoice === 'tie',
         delta: 0,
         multiplier: 1,
         newChips: player.chips,
-        newStreak: 0,
+        newStreak: keptStreak,
+        bailout: false,
+      };
+      continue;
+    }
+
+    if (correctChoice === 'tie') {
+      // Push tie: wager returned, streak preserved, chips unchanged
+      nextPlayers[pid] = {
+        ...player,
+      };
+      results[pid] = {
+        choice: bet.choice,
+        wager: bet.wager,
+        correct: false,
+        push: true,
+        delta: 0,
+        multiplier: 1,
+        newChips: player.chips,
+        newStreak: player.streak,
         bailout: false,
       };
       continue;

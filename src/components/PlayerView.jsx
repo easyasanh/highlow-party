@@ -28,6 +28,7 @@ export default function PlayerView({
   initialName,
   initialColor,
   fromLobby,
+  isEmbedded = false,
   lang,
   onLangChange,
   onBack,
@@ -46,7 +47,12 @@ export default function PlayerView({
   const [status, setStatus] = useState('idle');
   const [kicked, setKicked] = useState(false);
   const [viewState, setViewState] = useState(null);
-  const [muted, setMuted] = useState(false);
+  // Default phone SFX muted so players' phones don't clash with the Main Screen
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    sfx.setMuted(true);
+  }, []);
 
   // Betting form state
   const [choice, setChoice] = useState(null);
@@ -435,17 +441,16 @@ export default function PlayerView({
                 <div className="chip-buttons">
                   {(() => {
                     const tableMax = round.tableMaxBet || 500;
-                    const maxAllowed = Math.min(myChips, tableMax);
+                    const effectiveMax = Math.min(myChips, tableMax);
                     const isAllIn = myChips <= tableMax;
+                    const presets = [100, 250, 500].filter((amt) => amt < effectiveMax);
                     return (
                       <>
-                        {[100, 250, 500].map((amt) => {
-                          const disabled = amt > maxAllowed;
-                          const active = wager === amt && !disabled;
+                        {presets.map((amt) => {
+                          const active = wager === amt;
                           return (
                             <button
                               key={amt}
-                              disabled={disabled}
                               className={`chip-btn ${active ? 'active' : ''}`}
                               onClick={() => {
                                 sfx.playChipClink();
@@ -457,15 +462,15 @@ export default function PlayerView({
                           );
                         })}
                         <button
-                          className={`chip-btn all-in ${wager === maxAllowed ? 'active' : ''}`}
+                          className={`chip-btn all-in ${wager === effectiveMax ? 'active' : ''}`}
                           onClick={() => {
                             sfx.playChipClink();
-                            setWager(maxAllowed);
+                            setWager(effectiveMax);
                           }}
                         >
                           {isAllIn
-                            ? `🔥 ${t(lang, 'allIn')}`
-                            : `MAX 🪙 ${formatChips(maxAllowed)}`}
+                            ? `🔥 ${t(lang, 'allIn')} (🪙 ${formatChips(effectiveMax)})`
+                            : `MAX 🪙 ${formatChips(effectiveMax)}`}
                         </button>
                       </>
                     );
@@ -494,25 +499,28 @@ export default function PlayerView({
           {(() => {
             const res = round.myResult;
             const won = Boolean(res?.correct);
+            const isPush = Boolean(res?.push && res?.choice);
             const noBet = !res || !res.choice;
             return (
               <div
                 className={`phone-reveal-card ${
-                  noBet ? 'neutral' : won ? 'win' : 'lose'
+                  noBet || isPush ? 'neutral' : won ? 'win' : 'lose'
                 }`}
               >
                 <div className="reveal-emoji">
-                  {noBet ? '⏳' : won ? '🎉' : '💥'}
+                  {noBet ? '⏳' : isPush ? '🤝' : won ? '🎉' : '💥'}
                 </div>
                 <h2>
                   {noBet
                     ? t(lang, 'noBet')
+                    : isPush
+                    ? t(lang, 'pushResult')
                     : won
                     ? t(lang, 'youWon')
                     : t(lang, 'youLost')}
                 </h2>
 
-                {!noBet && (
+                {!noBet && !isPush && (
                   <div className={`reveal-delta ${won ? 'pos' : 'neg'}`}>
                     {won ? `+${formatChips(res.delta)}` : formatChips(res.delta)} 🪙
                   </div>

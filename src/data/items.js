@@ -85,10 +85,11 @@ export function formatItemValue(item, lang = 'en', overrideValue = null) {
   if (item.unitGroup === 'population') {
     if (val < 1) {
       numStr = val.toFixed(2);
-    } else if (val < 20) {
-      numStr = val.toFixed(1);
     } else {
-      numStr = Math.round(val).toLocaleString('en-US');
+      numStr = Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
     }
   } else if (item.unitGroup === 'box_office' || item.unitGroup === 'world_height') {
     numStr = Math.round(val).toLocaleString('en-US');

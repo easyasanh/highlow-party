@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import QRCode from 'qrcode';
 import {
   Volume2,
@@ -93,24 +93,50 @@ export default function HostView({
   }, [gameState, lang, broadcastState]);
 
   // Load lobby launch settings if launched from Party Hub
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const autoStartedRef = useRef(false);
+  const expectedPlayers = useMemo(() => {
+    if (typeof window === 'undefined') return 0;
+    return Number(new URLSearchParams(window.location.search).get('expected')) || 0;
+  }, []);
+
   useEffect(() => {
     let active = true;
-    loadLobbyLaunchSettings(roomCode).then((settings) => {
-      if (!active || !settings) return;
-      const patch = {};
-      if (settings.rounds) patch.rounds = Number(settings.rounds) || 10;
-      if (settings.category && CATEGORIES.includes(settings.category)) {
-        patch.category = settings.category;
-      }
-      if (settings.betSeconds !== undefined) patch.betSeconds = Number(settings.betSeconds);
-      if (Object.keys(patch).length > 0) {
-        commitState((prev) => updateSettings(prev, patch));
-      }
-    });
+    loadLobbyLaunchSettings(roomCode)
+      .then((settings) => {
+        if (!active) return;
+        if (settings) {
+          const patch = {};
+          if (settings.rounds) patch.rounds = Number(settings.rounds) || 10;
+          if (settings.category && CATEGORIES.includes(settings.category)) {
+            patch.category = settings.category;
+          }
+          if (settings.betSeconds !== undefined) patch.betSeconds = Number(settings.betSeconds);
+          if (Object.keys(patch).length > 0) {
+            commitState((prev) => updateSettings(prev, patch));
+          }
+        }
+        setSettingsLoaded(true);
+      })
+      .catch(() => {
+        if (active) setSettingsLoaded(true);
+      });
     return () => {
       active = false;
     };
   }, [roomCode, commitState]);
+
+  useEffect(() => {
+    if (!isEmbedded || !settingsLoaded || autoStartedRef.current || gameState.phase !== PHASES.LOBBY) return undefined;
+    const minNeeded = Math.max(1, expectedPlayers);
+    if (Object.keys(gameState.players || {}).length < minNeeded) return undefined;
+    const timer = setTimeout(() => {
+      if (autoStartedRef.current || stateRef.current.phase !== PHASES.LOBBY) return;
+      autoStartedRef.current = true;
+      commitState((prev) => startGame(prev));
+    }, 850);
+    return () => clearTimeout(timer);
+  }, [isEmbedded, settingsLoaded, expectedPlayers, gameState.phase, gameState.players, commitState]);
 
   // Generate QR code for join URL (standalone only)
   useEffect(() => {
@@ -370,7 +396,11 @@ export default function HostView({
 
       {/* LOBBY PHASE */}
       {gameState.phase === PHASES.LOBBY && (
-        <main className="host-lobby">
+        <main
+          className="host-lobby"
+          style={isEmbedded ? { gridTemplateColumns: '1fr', maxWidth: 680, margin: '0 auto', width: '100%' } : undefined}
+        >
+          {!isEmbedded && (
           <section className="lobby-card qr-panel">
             {!isEmbedded && (
               <>
@@ -441,6 +471,7 @@ export default function HostView({
               </div>
             </div>
           </section>
+          )}
 
           <section className="lobby-card players-panel">
             <div className="panel-head">

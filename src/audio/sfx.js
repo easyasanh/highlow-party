@@ -11,7 +11,7 @@ class SoundEngine {
     if (this.muted) return null;
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const AudioCtx = null; // sound effects disabled
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
     }
